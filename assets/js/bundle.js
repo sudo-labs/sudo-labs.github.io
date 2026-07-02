@@ -146,7 +146,33 @@ $( document ).ready(function() {
             }
     	},
     	error: function(error){
-    		console.log(error)
+    		console.log(error);
+
+            //remove loading img tag
+            document.querySelector('.eventsBG2 > img').style.display = 'none';
+    		var eventsDiv = document.querySelector('.events');
+
+            var eventsContainer = document.createElement('div')
+            eventsContainer.className = 'events__container'
+
+            var noEventsIcon = document.createElement('img')
+            noEventsIcon.className = 'events__emptyIcon'
+            noEventsIcon.src = 'assets/imgs/events/event__sad.svg'
+
+            var noEventsTitle = document.createElement('h1')
+            noEventsTitle.className = 'events__emptyTitle'
+            noEventsTitle.innerHTML = 'We miss you, too.'
+
+            var noEventsDesc = document.createElement('p')
+            noEventsDesc.className = 'events__emptyDesc'
+            noEventsDesc.innerHTML = "No events scheduled at this time (but we're cooking up ideas for our next one!) <br>Please check back soon for updates!"
+
+            eventsContainer.appendChild(noEventsIcon)
+            eventsContainer.appendChild(noEventsTitle)
+            eventsContainer.appendChild(noEventsDesc)
+
+            // Append all
+            eventsDiv.appendChild(eventsContainer)
     	}	
     }
    )
